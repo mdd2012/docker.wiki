@@ -165,7 +165,7 @@ hello world
 [vagrant@localhost ~]$ 
 ```
 ---
-## とりあえず、Vagrantのスナップショットをとっておく
+# とりあえず、Vagrantのスナップショットをとっておく
 スナップショットのリストを見てみて.... なんか 2 つしか取ってなくてガッカリ感高いけども...
 ```
 $ vagrant snapshot list
