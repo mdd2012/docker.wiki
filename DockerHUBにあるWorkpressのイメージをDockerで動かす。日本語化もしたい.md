@@ -34,14 +34,14 @@ $ cat > docker.repo <<-EOF
 > gpgcheck=1
 > gpgkey=https://yum.dockerproject.org/gpg
 > EOF
-[vagrant@localhost ~]$ 
+[vagrant@localhost ~]$
 [vagrant@localhost ~]$ ls -l
 合計 4
 -rw-rw-r--. 1 vagrant vagrant 155 11月 30 14:16 2015 docker.repo
 ```
 でけた。
 ```
-[vagrant@localhost ~]$ cat docker.repo 
+[vagrant@localhost ~]$ cat docker.repo
 [dockerrepo]
 name=Docker Repository
 baseurl=https://yum.dockerproject.org/repo/main/centos/6
@@ -52,7 +52,7 @@ gpgkey=https://yum.dockerproject.org/gpg
 できたルファイルを移動。
 ```
 [vagrant@localhost ~]$ sudo mv docker.repo /etc/yum.repos.d/
-[vagrant@localhost ~]$ 
+[vagrant@localhost ~]$
 ```
 あとは、Dockerをインストールらしい。
 ```
@@ -108,12 +108,12 @@ rpm_check_debug を実行しています
 トランザクションのテストを実行しています
 トランザクションのテストを成功しました
 トランザクションを実行しています
-  インストールしています  : xz-4.999.9-0.5.beta.20091007git.el6.x86_64                            1/3 
-  インストールしています  : libcgroup-0.40.rc1-16.el6.x86_64                                      2/3 
-  インストールしています  : docker-engine-1.7.1-1.el6.x86_64                                      3/3 
-  Verifying               : libcgroup-0.40.rc1-16.el6.x86_64                                      1/3 
-  Verifying               : xz-4.999.9-0.5.beta.20091007git.el6.x86_64                            2/3 
-  Verifying               : docker-engine-1.7.1-1.el6.x86_64                                      3/3 
+  インストールしています  : xz-4.999.9-0.5.beta.20091007git.el6.x86_64                            1/3
+  インストールしています  : libcgroup-0.40.rc1-16.el6.x86_64                                      2/3
+  インストールしています  : docker-engine-1.7.1-1.el6.x86_64                                      3/3
+  Verifying               : libcgroup-0.40.rc1-16.el6.x86_64                                      1/3
+  Verifying               : xz-4.999.9-0.5.beta.20091007git.el6.x86_64                            2/3
+  Verifying               : docker-engine-1.7.1-1.el6.x86_64                                      3/3
 
 インストール:
   docker-engine.x86_64 0:1.7.1-1.el6                                                                  
@@ -131,7 +131,7 @@ vagrant@localhost ~]$ sudo chkconfig docker on
 [vagrant@localhost ~]$ sudo service docker start
 Starting cgconfig service:                                 [  OK  ]
 Starting docker:	                                   [  OK  ]
-[vagrant@localhost ~]$ 
+[vagrant@localhost ~]$
 ```
 sudoしないとdockerコマンドがつかえないので、dockerグループにvagrantユーザーを追加。一度ログオフしたら、docker psが動いた。
 ```
@@ -147,22 +147,22 @@ mac : $ vagrant ssh
 Last login: Mon Nov 30 14:06:26 2015 from 10.0.2.2
 [vagrant@localhost ~]$ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-[vagrant@localhost ~]$ 
+[vagrant@localhost ~]$
 ```
 ひとまず、HelloWorldらしい。ってcentosのイメージもってきてHelloWorldなのか??
 ```
 [vagrant@localhost ~]$ docker run --rm centos echo 'hello world'
 Unable to find image 'centos:latest' locally
 latest: Pulling from centos
-47d44cb6f252: Pull complete 
-168a69b62202: Pull complete 
-812e9d9d677f: Pull complete 
-4234bfdd88f8: Pull complete 
-ce20c473cd8a: Pull complete 
+47d44cb6f252: Pull complete
+168a69b62202: Pull complete
+812e9d9d677f: Pull complete
+4234bfdd88f8: Pull complete
+ce20c473cd8a: Pull complete
 Digest: sha256:c96eeb93f2590858b9e1396e808d817fa0ba4076c68b59395445cb957b524408
 Status: Downloaded newer image for centos:latest
 hello world
-[vagrant@localhost ~]$ 
+[vagrant@localhost ~]$
 ```
 ---
 # とりあえず、Vagrantのスナップショットをとっておく
@@ -185,7 +185,8 @@ Listing snapshots for 'default':
       Name: 20151127-chef-install (UUID: 38142e6f-f91f-4d71-9afa-e68f2172c9a1)
          Name: 20151130-docker-install (UUID: d30c0321-dd85-4fd5-96f0-d2c2a2e97c52) *
 
-$ 
+$
 ```
 スナップショット取れた。
 ---
+# DockerHUBからWordPressイメージとか持ってきて動かす
